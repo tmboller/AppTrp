@@ -2,7 +2,8 @@
 /* To link a dashboard to a published Power BI report, give it an `embedUrl`:
    in Power BI open the report, then File > Embed report > Website or portal, and paste the link
    (https://app.powerbi.com/reportEmbed?reportId=...). It then opens inside the portal, and it shows
-   in presentation mode even when it is not in PRESENTATION_VISIBLE_APPS. */
+   in presentation mode even when it is not in PRESENTATION_VISIBLE_APPS. Optionally add `reportUrl`
+   (the report's normal Power BI address) for the "Open in Power BI" link. */
 const departments = [
 {
 id: '000',
@@ -59,6 +60,12 @@ id: '500',
 name: 'SHEQ',
 icon: '🛡️',
 apps: [
+{
+id: 'sheq-daily-injury-report', name: 'SHEQ Daily Injury Report', type: 'dashboard', icon: '📊',
+description: 'Daily injury KPIs and trends (Power BI)',
+embedUrl: 'https://app.powerbi.com/reportEmbed?reportId=f19d4e58-009a-48c5-bbf3-14fa78da2e62&groupId=0c72bad3-81a4-443a-a8b7-bbdb591283c0&autoAuth=true&ctid=501792e6-99e9-4735-a770-044ad30f1c75',
+reportUrl: 'https://app.powerbi.com/groups/0c72bad3-81a4-443a-a8b7-bbdb591283c0/reports/f19d4e58-009a-48c5-bbf3-14fa78da2e62?ctid=501792e6-99e9-4735-a770-044ad30f1c75'
+},
 { id: 'safety-dashboard', name: 'Safety Performance Dashboard', type: 'dashboard', icon: '📊', description: 'Safety incidents, trends and KPIs' },
 { id: 'sheq-injury-form', name: 'SHEQ Injury Form', type: 'form', icon: '🩹', description: 'Capture injury records: incident, injured person, location and record close-out' },
 { id: 'incident-report', name: 'Incident Report Form', type: 'form', icon: '⚠️', description: 'Report safety and health incidents' },
