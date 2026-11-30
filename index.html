@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Rivers Platinum - Operations Portal</title>
+<link rel="icon" href="assets/img/trp-logo.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="container">
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+<div class="sidebar-header">
+<div class="logo" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+<img src="assets/img/trp-logo.png" alt="Two Rivers Platinum" style="width: 100%; max-width: 200px; height: auto;">
+<div class="logo-text">
+<p style="font-size: 12px; opacity: 0.85; letter-spacing: 1px;">OPERATIONS PORTAL</p>
+</div>
+</div>
+<input type="text" class="search-input" id="sidebarSearch" placeholder="Search departments...">
+</div>
+<div class="sidebar-nav" id="sidebarNav">
+<!-- Navigation will be populated by JavaScript -->
+</div>
+<div class="sidebar-footer">
+<div class="user-avatar">TA</div>
+<div class="user-info">
+<div class="user-name">Tumelo Aphane</div>
+<div class="user-role">Admin</div>
+</div>
+<button class="logout-btn">🚪</button>
+</div>
+</div>
+<!-- MAIN CONTENT -->
+<div class="main">
+<div class="top-bar">
+<div class="top-bar-left">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+<span style="background: #003663; border-radius: 6px; padding: 6px 10px; display: inline-flex; align-items: center;">
+<img src="assets/img/trp-logo.png" alt="Two Rivers Platinum" style="height: 26px; width: auto; display: block;">
+</span>
+</div>
+<h1 id="pageTitle">Dashboard & Apps</h1>
+<p id="pageSubtitle">Access your tools and applications</p>
+</div>
+<div class="top-bar-right">
+<button class="filter-btn active" onclick="filterCards('all')">All</button>
+<button class="filter-btn" onclick="filterCards('dashboard')">📊 Dashboards</button>
+<button class="filter-btn" onclick="filterCards('form')">📋 Forms</button>
+</div>
+</div>
+<div class="content">
+<div class="breadcrumb" id="breadcrumb"></div>
+<!-- ===== TRP INTEGRATED DASHBOARD (landing page) ===== -->
+<div class="pbi-view" id="integratedDashboardView">
+<!-- Shown instead of the report while presentation mode is on (see PRESENTATION_MODE in the script). -->
+<div class="pbi-coming-soon" id="pbiComingSoon">
+<div class="pbi-coming-soon-icon">📊</div>
+<h2>Power BI dashboards coming soon</h2>
+<p>The integrated Power BI dashboards will be added at a later stage, once approvals are in place.</p>
+</div>
+<div class="pbi-report">
+<div class="pbi-bar">
+<div>
+<h2>TRP Integrated Dashboard</h2>
+<div class="pbi-tagline">Safe, Sustainable and Profitable Platinum
+<span style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.24);border-radius:3px;padding:1px 6px;letter-spacing:0.4px;margin-left:8px;">Mock data · embed ready</span>
+</div>
+</div>
+<div class="pbi-bar-actions">
+<span class="pbi-refresh-stamp" id="pbiRefreshStamp"></span>
+<button class="pbi-btn" onclick="pbiRefresh()">↻ Refresh</button>
+<button class="pbi-btn" onclick="pbiExport()">⤓ Export</button>
+<button class="pbi-btn" onclick="pbiFullscreen()">⛶ Full screen</button>
+</div>
+</div>
+<div class="pbi-slicers">
+<div class="pbi-slicer">
+<label for="slicerPeriod">Period</label>
+<select id="slicerPeriod" onchange="renderDashboard()">
+<option value="rolling">Months + rolling 14 days</option>
+<option value="days">Rolling 14 days</option>
+<option value="months">Last 3 months</option>
+</select>
+</div>
+<div class="pbi-slicer">
+<label for="slicerShaft">Shaft</label>
+<select id="slicerShaft" onchange="renderDashboard()">
+<option value="all">All shafts</option>
+<option value="main">Main Shaft</option>
+<option value="north">North Shaft</option>
+<option value="south">South Decline</option>
+</select>
+</div>
+<div class="pbi-slicer">
+<label for="slicerShift">Shift</label>
+<select id="slicerShift" onchange="renderDashboard()">
+<option value="all">All shifts</option>
+<option value="morning">Morning</option>
+<option value="afternoon">Afternoon</option>
+<option value="night">Night</option>
+</select>
+</div>
+<div class="pbi-slicer-note">
+<span id="pbiFilterSummary"></span>
+<button class="pbi-clear" onclick="pbiResetFilters()">Clear filters</button>
+</div>
+</div>
+<div class="pbi-canvas" id="pbiCanvas"></div>
+<div class="pbi-tabs" id="pbiTabs">
+<div class="pbi-tab active" data-page="overview" onclick="pbiSwitchPage('overview', this)">Overview</div>
+<div class="pbi-tab" data-page="production" onclick="pbiSwitchPage('production', this)">Production</div>
+<div class="pbi-tab" data-page="safety" onclick="pbiSwitchPage('safety', this)">Safety</div>
+<div class="pbi-tab" data-page="financial" onclick="pbiSwitchPage('financial', this)">Financial</div>
+<div class="pbi-tab" data-page="datamgmt" onclick="pbiSwitchPage('datamgmt', this)">Data Management</div>
+</div>
+</div>
+</div>
+<div class="pbi-tooltip" id="pbiTooltip"></div>
+<div class="content-header">
+<h2 id="contentTitle">All Applications</h2>
+<p id="contentDescription">View all available dashboards and data entry applications</p>
+</div>
+<div class="view-tabs">
+<div class="view-tab active" onclick="switchView('grid', event)">📊 Grid View</div>
+<div class="view-tab" onclick="switchView('list', event)">📋 List View</div>
+</div>
+<div class="cards-grid" id="cardsContainer">
+<!-- Cards will be populated by JavaScript -->
+</div>
+<!-- ===== SHEQ INJURY FORM VIEW ===== -->
+<div class="form-view" id="sheqInjuryView">
+<button class="form-back-btn" id="sheqBackBtn" onclick="closeSheqForm()">← Back to SHEQ</button>
+<div class="form-success-banner" id="sheqSuccessBanner"></div>
+<div class="form-layout">
+<!-- Calendar: clicking a date fills the Date field and filters the records below it -->
+<div class="mining-calendar" id="sheqCalendar">
+<div class="cal-header">
+<button type="button" class="cal-nav-btn" onclick="sheqCalNav(-1)">‹</button>
+<div class="cal-title" id="sheqCalTitle"></div>
+<button type="button" class="cal-nav-btn" onclick="sheqCalNav(1)">›</button>
+</div>
+<div class="cal-grid" id="sheqCalGrid"></div>
+<div class="cal-hint">
+📅 <strong>Injury calendar</strong> — click the date of the accident to fill the Date field and filter the records below. A dot marks days that already have a record.
+</div>
+<div class="records-panel records-panel-compact" id="sheqPanelCal">
+<div class="records-head">
+<div>
+<h3>Captured records</h3>
+<p id="sheqCountCal">0 records in the portal</p>
+</div>
+</div>
+<div class="records-cal-filter" id="sheqCalFilter"></div>
+<div class="records-type-filter">
+<label for="sheqTypeFilter">Event type</label>
+<select id="sheqTypeFilter" onchange="setSheqTypeFilter(this.value)"></select>
+</div>
+<div id="sheqTableWrapCal"></div>
+</div>
+</div>
+<div>
+<form class="capture-form" id="sheqForm" onsubmit="submitSheqForm(event)">
+<div class="capture-form-header">
+<h3>🩹 SHEQ Injury Form</h3>
+<p>Capture an injury record. Fields follow the TRP daily injury report.</p>
+</div>
+<div class="sheq-event-note" id="sheqEventNote">Select an <strong>Event Type</strong> (Accident, Incident, Dangerous Occurrence or HPI) to show the fields that apply.</div>
+<div class="capture-form-body" id="sheqFormBody"></div>
+<div class="capture-form-footer">
+<span class="editing-banner" id="sheqEditingBanner" style="display:none">
+Editing <strong id="sheqEditingLabel"></strong> —
+<a href="#" onclick="resetSheqForm(); return false;">Cancel edit</a>
+</span>
+<button type="button" class="btn-secondary" onclick="resetSheqForm()">Clear</button>
+<button type="submit" class="btn-primary" id="sheqSubmitBtn">Submit Injury Record →</button>
+</div>
+</form>
+</div>
+</div>
+<div class="records-panel" id="sheqRecordsPanel" style="margin-top:1.5rem">
+<div class="records-head">
+<div>
+<h3>Captured records</h3>
+<p id="sheqCount">0 records in the portal</p>
+</div>
+<label class="autosave" for="sheqAutoSave">
+<input type="checkbox" id="sheqAutoSave" checked>
+Save to Excel on every submit
+</label>
+</div>
+<div class="records-toolbar">
+<button type="button" class="btn-primary btn-sm" onclick="saveSheqToExcel()">Save to Excel</button>
+<button type="button" class="btn-secondary btn-sm" onclick="linkSheqWorkbook()">Create linked workbook</button>
+<button type="button" class="btn-secondary btn-sm" onclick="unlinkSheqWorkbook()">Unlink</button>
+<button type="button" class="btn-secondary btn-sm" onclick="downloadSheqWorkbook()">Download a copy</button>
+<button type="button" class="btn-secondary btn-sm" onclick="clearSheqRows()">Clear records</button>
+<span class="excel-target" id="sheqExcelTarget"></span>
+</div>
+<div class="save-status" id="sheqSaveStatus"></div>
+<div id="sheqTableWrap"></div>
+</div>
+</div>
+
+<!-- ===== PLANT LOG FORM VIEW ===== -->
+<div class="form-view" id="plantFormView">
+<button class="form-back-btn" id="plantBackBtn" onclick="closePlantForm()">← Back to Plant</button>
+<div class="form-success-banner" id="plantSuccessBanner"></div>
+<div class="form-layout">
+<!-- Calendar: clicking a date fills the Date field and filters the records below it -->
+<div class="mining-calendar" id="plantCalendar">
+<div class="cal-header">
+<button type="button" class="cal-nav-btn" onclick="plantCalNav(-1)">‹</button>
+<div class="cal-title" id="plantCalTitle"></div>
+<button type="button" class="cal-nav-btn" onclick="plantCalNav(1)">›</button>
+</div>
+<div class="cal-grid" id="plantCalGrid"></div>
+<div class="cal-hint">
+📅 <strong>Plant calendar</strong> — click a date to see that day's records below. The Date field always uses today's system date. A dot marks days that already have a record.
+</div>
+<div class="records-panel records-panel-compact" id="plantPanelCal">
+<div class="records-head">
+<div>
+<h3>Captured records</h3>
+<p id="plantCountCal">0 records in the portal</p>
+</div>
+</div>
+<div class="records-cal-filter" id="plantCalFilter"></div>
+<div id="plantTableWrapCal"></div>
+</div>
+</div>
+<div>
+<form class="capture-form" id="plantForm" onsubmit="submitPlantForm(event)">
+<div class="capture-form-header">
+<h3>🏭 Daily Plant Assays Log</h3>
+<p>Capture an plant record. Fields follow the TRP plant daily log.</p>
+</div>
+<div class="capture-form-body" id="plantFormBody"></div>
+<div class="capture-form-footer">
+<span class="editing-banner" id="plantEditingBanner" style="display:none">
+Editing <strong id="plantEditingLabel"></strong> —
+<a href="#" onclick="resetPlantForm(); return false;">Cancel edit</a>
+</span>
+<button type="button" class="btn-secondary" onclick="resetPlantForm()">Clear</button>
+<button type="submit" class="btn-primary" id="plantSubmitBtn">Submit Plant Record →</button>
+</div>
+</form>
+</div>
+</div>
+<div class="records-panel" id="plantRecordsPanel" style="margin-top:1.5rem">
+<div class="records-head">
+<div>
+<h3>Captured records</h3>
+<p id="plantCount">0 records in the portal</p>
+</div>
+<label class="autosave" for="plantAutoSave">
+<input type="checkbox" id="plantAutoSave" checked>
+Save to Excel on every submit
+</label>
+</div>
+<div class="records-toolbar">
+<button type="button" class="btn-primary btn-sm" onclick="savePlantToExcel()">Save to Excel</button>
+<button type="button" class="btn-secondary btn-sm" onclick="linkPlantWorkbook()">Create linked workbook</button>
+<button type="button" class="btn-secondary btn-sm" onclick="unlinkPlantWorkbook()">Unlink</button>
+<button type="button" class="btn-secondary btn-sm" onclick="downloadPlantWorkbook()">Download a copy</button>
+<button type="button" class="btn-secondary btn-sm" onclick="clearPlantRows()">Clear records</button>
+<span class="excel-target" id="plantExcelTarget"></span>
+</div>
+<div class="save-status" id="plantSaveStatus"></div>
+<div id="plantTableWrap"></div>
+</div>
+</div>
+
+<!-- ===== MINING SHIFT CAPTURE FORM VIEW ===== -->
+<div class="form-view" id="miningShiftCaptureView">
+<button class="form-back-btn" onclick="closeMiningForm()">← Back to Mining</button>
+<div class="form-success-banner" id="formSuccessBanner"></div>
+<div class="form-layout">
+<!-- Mining calendar: clicking a date opens/loads the form for that operational date -->
+<div class="mining-calendar" id="miningCalendar">
+<div class="cal-header">
+<button class="cal-nav-btn" onclick="calNav(-1)">‹</button>
+<div class="cal-title" id="calTitle"></div>
+<button class="cal-nav-btn" onclick="calNav(1)">›</button>
+</div>
+<div class="cal-grid" id="calGrid"></div>
+<div class="cal-hint">
+📅 <strong>Mining calendar</strong> — click an operational date to open the capture form for that shift day, and to filter the list below to that date.
+</div>
+<!-- Monthly Call targets: set once per month, pre-fill the Production Call fields on the
+     form for any date picked in that month. Still editable per shift if a correction is needed. -->
+<div class="monthly-targets" id="monthlyTargets" style="display:none">
+<!-- Hidden until the monthly Call-capturing process is confirmed with the manager.
+     Remove the inline style above to bring this back — the panel and its logic are untouched. -->
+<div class="monthly-targets-title">Monthly Call Targets — <span id="monthlyTargetsMonthLabel"></span></div>
+<div class="monthly-targets-grid">
+<div class="mt-field">
+<label>Blast Call</label>
+<input type="number" id="mtBlastCall" min="0" step="1" placeholder="0">
+</div>
+<div class="mt-field">
+<label>Support Call</label>
+<input type="number" id="mtSupportCall" min="0" step="1" placeholder="0">
+</div>
+<div class="mt-field">
+<label>Tons Call</label>
+<input type="number" id="mtTonsCall" min="0" step="1" placeholder="0">
+</div>
+<div class="mt-field">
+<label>Waste Blast Call</label>
+<input type="number" id="mtWasteBlastCall" min="0" step="1" placeholder="0">
+</div>
+<div class="mt-field">
+<label>Waste Tons Call</label>
+<input type="number" id="mtWasteTonsCall" min="0" step="1" placeholder="0">
+</div>
+</div>
+<div class="monthly-targets-actions">
+<button type="button" class="btn-primary btn-sm" onclick="saveMonthlyTargets()">Save targets for this month</button>
+<span class="monthly-targets-status" id="monthlyTargetsStatus"></span>
+</div>
+<div class="monthly-targets-note">These pre-fill the Call fields below when you pick a date in this month — still editable per shift if needed.</div>
+</div>
+<!-- Duplicate of the Captured records panel, positioned under the calendar so records can be
+     filtered by the date clicked above. Trial placement — compare against the copy in the
+     records-panel further down and remove whichever isn't wanted. -->
+<div class="records-panel records-panel-compact" id="recordsPanelCal">
+<div class="records-head">
+<div>
+<h3>Captured records</h3>
+<p id="recordsCountCal">0 records in the portal</p>
+</div>
+</div>
+<div class="records-view-toggle">
+<button type="button" class="view-toggle-btn active" id="viewAllBtnCal" onclick="setRecordsViewCal('all')">All records</button>
+<button type="button" class="view-toggle-btn" id="viewSectionBtnCal" onclick="setRecordsViewCal('section')">By section</button>
+</div>
+<div class="records-cal-filter" id="recordsCalFilter"></div>
+<div id="recordsTableWrapCal"></div>
+<div id="recordsBySectionWrapCal" style="display:none"></div>
+</div>
+</div>
+<!-- Capture form -->
+<div>
+<form class="capture-form disabled-state" id="miningShiftForm" onsubmit="submitMiningForm(event)">
+<div class="capture-form-header">
+<h3>⛏️ Mining Shift Capture</h3>
+<p id="formOperationalDateLabel">Select an operational date on the mining calendar to begin</p>
+</div>
+<div class="capture-form-body">
+<div class="form-section-title">Shift Details</div>
+<div class="form-grid">
+<div class="form-field">
+<label>Mine Overseer <span class="dtype">(Text)</span></label>
+<input type="text" name="mineOverseer" placeholder="e.g. T. Nkosi">
+</div>
+<div class="form-field">
+<label>Level <span class="dtype">(Text)</span></label>
+<input type="text" name="level" placeholder="e.g. 12 Level">
+</div>
+<div class="form-field">
+<label>Shift <span class="dtype">(Text)</span></label>
+<select name="shift">
+<option value="">Select shift…</option>
+<option>Day</option>
+<option>Night</option>
+<option>Off Duty</option>
+</select>
+</div>
+<div class="form-field">
+<label>Shift Supervisor <span class="dtype">(Text)</span></label>
+<input type="text" name="shiftSupervisor" placeholder="e.g. M. van der Merwe">
+</div>
+<div class="form-field">
+<label>Working Shift Crew <span class="dtype">(Text)</span></label>
+<select name="workingShiftCrew">
+<option value="">Select crew…</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+</select>
+</div>
+<div class="form-field">
+<label>Section <span class="dtype">(Text)</span></label>
+<select name="section" onchange="refreshWorkSubsections()">
+<option value="">Select section…</option>
+<option>North Decline</option>
+<option>Main Decline</option>
+<option>Merensky</option>
+</select>
+</div>
+<div class="form-field">
+<label>Work Subsection <span class="dtype">(Text)</span></label>
+<select name="workSubsection">
+<option value="">Select work subsection…</option>
+<option>NORTH 9-10</option>
+<option>NORTH 13</option>
+<option>SOUTH 13</option>
+<option>SOUTH 14</option>
+<option>SOUTH 5</option>
+<option>SOUTH 6</option>
+<option>SOUTH 7</option>
+<option>SOUTH 8</option>
+<option>SOUTH 9</option>
+<option>SOUTH 10</option>
+<option>SOUTH 11</option>
+<option>SOUTH 12</option>
+<option>SOUTH 15</option>
+<option>SOUTH 15 Barrels</option>
+</select>
+</div>
+</div>
+<div class="form-section-title">Production</div>
+<div class="form-grid">
+<div class="form-field-triple">
+<div class="form-field">
+<label>Blast Call <span class="dtype">(Number)</span></label>
+<input type="number" name="blastCall" min="0" step="1" placeholder="0">
+</div>
+<div class="form-field">
+<label>Blast Actual <span class="dtype">(Number)</span></label>
+<input type="number" name="blastActual" min="0" step="1" placeholder="0">
+</div>
+<div class="form-field">
+<label>Blast TMM <span class="dtype">(Text)</span></label>
+<select name="blastTmm">
+<option value="">Select DRG unit…</option>
+<option>DRG001</option>
+</select>
+</div>
+</div>
+<div class="form-field-triple">
+<div class="form-field">
+<label>Support Call <span class="dtype">(Number)</span></label>
+<input type="number" name="supportCall" min="0" step="1" placeholder="0">
+</div>
+<div class="form-field">
+<label>Support Actual <span class="dtype">(Number)</span></label>
+<input type="number" name="supportActual" min="0" step="1" placeholder="0">
+</div>
+<div class="form-field">
+<label>Support TMM <span class="dtype">(Text)</span></label>
+<select name="supportTmm">
+<option value="">Select RBL unit…</option>
+<option>RBL001</option>
+</select>
+</div>
+</div>
+<div class="form-field-triple">
+<div class="form-field">
+<label>Tons Call <span class="dtype">(Number)</span></label>
+<input type="number" name="tonsCall" min="0" step="1" placeholder="0">
+</div>
+<div class="form-field">
+<label>Tons Actual <span class="dtype">(Number)</span></label>
+<input type="number" name="tonsActual" min="0" step="1" placeholder="0">
+</div>
+<div class="form-field">
+<label>Tons TMM <span class="dtype">(Text)</span></label>
+<select name="tonsTmm">
+<option value="">Select LHD unit…</option>
+<option>LHD001</option>
+<option>LHD002</option>
+</select>
+</div>
+</div>
+<div class="form-field-triple">
+<div class="form-field">
+<label>Waste Blast Call <span class="dtype">(Number)</span></label>
+<input type="number" name="wasteBlastCall" min="0" step="1" placeholder="0">
+</div>
+<div class="form-field">
+<label>Waste Blast Actual <span class="dtype">(Number)</span></label>
+<input type="number" name="wasteBlastActual" min="0" step="1" placeholder="0">
+</div>
+<div class="form-field">
+<label>Waste Blast TMM <span class="dtype">(Text)</span></label>
+<select name="wasteBlastTmm">
+<option value="">Select DRG unit…</option>
+<option>DRG001</option>
+</select>
+</div>
+</div>
+<div class="form-field-triple">
+<div class="form-field">
+<label>Waste Tons Call <span class="dtype">(Number)</span></label>
+<input type="number" name="wasteTonsCall" min="0" step="1" placeholder="0">
+</div>
+<div class="form-field">
+<label>Waste Tons Actual <span class="dtype">(Number)</span></label>
+<input type="number" name="wasteTonsActual" min="0" step="1" placeholder="0">
+</div>
+<div class="form-field">
+<label>Waste Tons TMM <span class="dtype">(Text)</span></label>
+<select name="wasteTonsTmm">
+<option value="">Select LHD unit…</option>
+<option>LHD001</option>
+<option>LHD002</option>
+</select>
+</div>
+</div>
+</div>
+<div class="form-section-title">Prepared Panels</div>
+<div class="form-grid">
+<div class="form-field">
+<label>RBL Panel Prep <span class="dtype">(Number)</span></label>
+<input type="number" name="rblPanels" min="0" step="1" placeholder="0">
+</div>
+<div class="form-field">
+<label>DRG Panel Prep <span class="dtype">(Number)</span></label>
+<input type="number" name="drgPanels" min="0" step="1" placeholder="0">
+</div>
+</div>
+<div class="form-section-title">Incidents</div>
+<div class="form-grid">
+<div class="form-field-pair">
+<div class="form-field">
+<label>Lost Blast Reasons <span class="dtype">(Text)</span></label>
+<textarea name="blastBreakdown"></textarea>
+</div>
+<div class="form-field">
+<label>Lost Tons Reasons <span class="dtype">(Text)</span></label>
+<textarea name="tonsBreakdown"></textarea>
+</div>
+</div>
+<div class="form-field span-full">
+<label>Lost Support Reasons <span class="dtype">(Text)</span></label>
+<textarea name="supportBreakdown"></textarea>
+</div>
+</div>
+<div class="form-section-title">System Fields</div>
+<div class="form-grid">
+<div class="form-field">
+<label>Date Captured</label>
+<input type="text" name="dateCaptured" id="dateCapturedField" readonly>
+</div>
+<div class="form-field">
+<label>Operational Date</label>
+<input type="text" name="operationalDate" id="operationalDateField" readonly placeholder="Click a calendar date">
+</div>
+</div>
+<!--
+<div class="integration-note">
+<strong>⚡ Where this data goes:</strong> submissions are held in the portal and written to the Excel workbook
+<code>TRP_Mining_Shift_Capture.xlsx</code>. Chrome and Edge write back to one linked file, over and over, and the link is
+remembered between sessions; other browsers download a fresh copy on each save. The same view can later be swapped for an embedded <strong>Power Apps</strong>
+form writing to <strong>Dataverse</strong>, with figures surfaced through an embedded <strong>Power BI</strong> report
+and access governed by <strong>Azure Active Directory</strong> security groups per department.
+</div>
+-->
+</div>
+<div class="capture-form-footer">
+<span class="editing-banner" id="editingBanner" style="display:none">
+Editing <strong id="editingBannerLabel"></strong> —
+<a href="#" onclick="cancelEditCapture(); return false;">Cancel edit</a>
+</span>
+<button type="button" class="btn-secondary" id="captureFormClearBtn" onclick="resetMiningForm()">Clear</button>
+<button type="submit" class="btn-primary" id="captureFormSubmitBtn">Submit Capture →</button>
+</div>
+</form>
+<!-- Reserved host for future Power Apps / Power BI embed (hidden until integrationConfig is populated) -->
+<iframe class="embed-host" id="powerPlatformEmbedHost" title="Power Platform embed host" allowfullscreen></iframe>
+</div>
+<!-- Captured records + Excel output -->
+<div class="records-panel" id="recordsPanel">
+<div class="records-head">
+<div>
+<h3>Captured records</h3>
+<p id="recordsCount">0 records in the portal</p>
+</div>
+<label class="autosave" for="autoSaveExcel">
+<input type="checkbox" id="autoSaveExcel" checked>
+Save to Excel on every submit
+</label>
+</div>
+<div class="records-toolbar">
+<button type="button" class="btn-primary btn-sm" onclick="saveToExcel()">Save to Excel</button>
+<button type="button" class="btn-secondary btn-sm" onclick="linkExistingWorkbook()">Link existing workbook</button>
+<button type="button" class="btn-secondary btn-sm" onclick="linkExcelFile()">Create linked workbook</button>
+<button type="button" class="btn-secondary btn-sm" id="reconnectExcelBtn" style="display:none" onclick="reconnectExcel()">Reconnect workbook</button>
+<button type="button" class="btn-secondary btn-sm" onclick="unlinkExcelFile()">Unlink</button>
+<button type="button" class="btn-secondary btn-sm" onclick="downloadWorkbook()">Download a copy</button>
+<button type="button" class="btn-secondary btn-sm" onclick="clearCaptures()">Clear records</button>
+<span class="excel-target" id="excelTarget"></span>
+</div>
+<div class="records-view-toggle">
+<button type="button" class="view-toggle-btn active" id="viewAllBtn" onclick="setRecordsView('all')">All records</button>
+<button type="button" class="view-toggle-btn" id="viewSectionBtn" onclick="setRecordsView('section')">By section — click to edit</button>
+</div>
+<div class="save-status" id="saveStatus"></div>
+<div id="recordsTableWrap"></div>
+<div id="recordsBySectionWrap" style="display:none"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Scripts load in this order; they share global functions and settings -->
+<script src="js/data-navigation.js"></script>
+<script src="js/mining-shift-capture.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/excel-store.js"></script>
+<script src="js/sheq-injury-form.js"></script>
+<script src="js/plant-assays-log.js"></script>
+</body>
+</html>

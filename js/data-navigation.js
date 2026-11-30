@@ -1,0 +1,331 @@
+/* Departments, apps, sidebar, cards, breadcrumbs and view switching */
+const departments = [
+{
+id: '000',
+name: 'Executive Management',
+icon: '👔',
+apps: [
+{ id: 'exec-summary', name: 'Executive Summary Dashboard', type: 'dashboard', icon: '📊', description: 'High-level KPI overview for executive decision making' },
+{ id: 'board-report', name: 'Board Performance Report', type: 'dashboard', icon: '📈', description: 'Quarterly board-level performance metrics' }
+]
+},
+{
+id: '100',
+name: 'Mining',
+icon: '⛏️',
+apps: [
+{ id: 'daily-loading', name: 'Daily Loading Performance', type: 'dashboard', icon: '📊', description: 'Real-time loading and extraction metrics' },
+{ id: 'production-meeting', name: 'Daily Production Meeting', type: 'form', icon: '📝', description: 'Log daily production activities and incidents' },
+{ id: 'maintenance-form', name: 'Engineering Maintenance Form', type: 'form', icon: '🔧', description: 'Report and track maintenance requirements' },
+{ id: 'lhd-status', name: 'LHD Status Dashboard', type: 'dashboard', icon: '🚜', description: 'Load-haul-dump vehicle performance tracking' },
+{ id: 'blast-capture', name: 'Daily Blast Capture Form', type: 'form', icon: '💣', description: 'Record blast data and outcomes' },
+{ id: 'mining-shift-capture', name: 'Mining Shift Capture Form', type: 'form', icon: '⛏️', description: 'Capture daily shift production, tonnage and incident figures per operational date' }
+]
+},
+{
+id: '200',
+name: 'Engineering',
+icon: '⚙️',
+apps: [
+{ id: 'equipment-health', name: 'Equipment Health Dashboard', type: 'dashboard', icon: '📊', description: 'Monitor equipment status and downtime' },
+{ id: 'maintenance-log', name: 'Maintenance Log', type: 'form', icon: '📋', description: 'Log maintenance activities and repairs' },
+{ id: 'capital-projects', name: 'Capital Projects Dashboard', type: 'dashboard', icon: '🏗️', description: 'Track capital project progress and spend' }
+]
+},
+{
+id: '300',
+name: 'Metallurgical Plant',
+icon: '🏭',
+apps: [
+{ id: 'plant-yield', name: 'Plant Yield Dashboard', type: 'dashboard', icon: '📊', description: 'Monitor processing efficiency and yield metrics' },
+{ id: 'plant-log', name: 'Daily Plant Assays Log', type: 'form', icon: '🏭', description: 'Capture daily plant readings: 6HR PGM, Cr2O3 and TSP batch results per shift' }
+]
+},
+{
+id: '400',
+name: 'Mineral Resource Management',
+icon: '🗺️',
+apps: [
+{ id: 'resource-dashboard', name: 'Mineral Resource Dashboard', type: 'dashboard', icon: '📊', description: 'Track resource depletion and reserves' },
+{ id: 'survey-form', name: 'Survey Data Entry', type: 'form', icon: '📍', description: 'Submit geological survey findings' }
+]
+},
+{
+id: '500',
+name: 'SHEQ',
+icon: '🛡️',
+apps: [
+{ id: 'safety-dashboard', name: 'Safety Performance Dashboard', type: 'dashboard', icon: '📊', description: 'Safety incidents, trends and KPIs' },
+{ id: 'sheq-injury-form', name: 'SHEQ Injury Form', type: 'form', icon: '🩹', description: 'Capture injury records: incident, injured person, location and record close-out' },
+{ id: 'incident-report', name: 'Incident Report Form', type: 'form', icon: '⚠️', description: 'Report safety and health incidents' },
+{ id: 'toolbox-talk', name: 'Toolbox Talk Log', type: 'form', icon: '💬', description: 'Record daily toolbox briefings' }
+]
+},
+{
+id: '600',
+name: 'Finance & Administration',
+icon: '💰',
+apps: [
+{ id: 'budget-dashboard', name: 'Budget vs Actuals Dashboard', type: 'dashboard', icon: '💹', description: 'Financial performance and budget tracking' },
+{ id: 'capex-tracker', name: 'CAPEX Tracker', type: 'dashboard', icon: '📈', description: 'Capital expenditure tracking and reporting' },
+{ id: 'expense-form', name: 'Expense Submission Form', type: 'form', icon: '💳', description: 'Submit and track expense claims' }
+]
+},
+{
+id: '700',
+name: 'Human Resources',
+icon: '👥',
+apps: [
+{ id: 'headcount-dashboard', name: 'Headcount Analysis', type: 'dashboard', icon: '📊', description: 'Employee count, structure and analytics' },
+{ id: 'leave-form', name: 'Leave Application', type: 'form', icon: '🗓️', description: 'Apply for annual or special leave' },
+{ id: 'performance-review', name: 'Performance Reviews', type: 'form', icon: '⭐', description: 'Submit and track performance reviews' }
+]
+}
+];
+let currentFilter = 'all';
+let currentDepartment = null;
+/* Presentation mode: the menu structure stays, but only the apps listed below are shown.
+   All dashboards/forms stay defined in `departments` — set PRESENTATION_MODE to false to bring everything back. */
+const PRESENTATION_MODE = true;
+const PRESENTATION_VISIBLE_APPS = ['mining-shift-capture', 'sheq-injury-form', 'plant-log'];
+function visibleApps(dept) {
+return PRESENTATION_MODE ? dept.apps.filter(a => PRESENTATION_VISIBLE_APPS.includes(a.id)) : dept.apps;
+}
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+if (PRESENTATION_MODE) document.body.classList.add('presentation-mode');
+renderSidebar();
+showHomeDashboard();
+});
+function renderSidebar() {
+const nav = document.getElementById('sidebarNav');
+nav.innerHTML = '';
+// Landing report + full app catalogue sit above the department tree
+[
+{ id: 'navIntegratedDashboard', label: '📌 TRP Integrated Dashboard', action: () => showHomeDashboard() },
+{ id: 'navAllApplications', label: '🗂️ All applications', action: () => renderAllApps() }
+].forEach(entry => {
+const section = document.createElement('div');
+section.className = 'nav-section';
+const item = document.createElement('div');
+item.className = 'nav-item parent';
+item.id = entry.id;
+item.innerHTML = `<span>${entry.label}</span>`;
+item.onclick = entry.action;
+section.appendChild(item);
+section.appendChild(Object.assign(document.createElement('div'), { className: 'nav-submenu' }));
+nav.appendChild(section);
+});
+departments.forEach(dept => {
+// Department section
+const section = document.createElement('div');
+section.className = 'nav-section';
+// Department item
+const deptItem = document.createElement('div');
+deptItem.className = 'nav-item parent';
+deptItem.onclick = () => toggleDept(dept.id, deptItem);
+deptItem.innerHTML = `
+<span>${dept.icon} ${dept.name}</span>
+<span class="nav-toggle">▼</span>
+`;
+// Submenu
+const submenu = document.createElement('div');
+submenu.className = 'nav-submenu';
+submenu.id = `dept-${dept.id}`;
+const sidebarApps = visibleApps(dept);
+if (sidebarApps.length === 0) {
+const soon = document.createElement('div');
+soon.className = 'nav-item coming-soon';
+soon.innerHTML = '<span>Coming soon</span>';
+submenu.appendChild(soon);
+}
+sidebarApps.forEach(app => {
+const appItem = document.createElement('div');
+appItem.className = 'nav-item';
+appItem.innerHTML = `
+<span>${app.icon} ${app.name}</span>
+`;
+appItem.onclick = () => {
+currentDepartment = dept;
+renderDepartmentApps(dept);
+updateBreadcrumb(dept);
+};
+submenu.appendChild(appItem);
+});
+section.appendChild(deptItem);
+section.appendChild(submenu);
+nav.appendChild(section);
+});
+}
+function toggleDept(deptId, element) {
+const submenu = document.getElementById(`dept-${deptId}`);
+submenu.classList.toggle('open');
+const toggle = element.querySelector('.nav-toggle');
+toggle.classList.toggle('open');
+}
+function hideMiningFormView() {
+hideSheqView();
+hidePlantView();
+const view = document.getElementById('miningShiftCaptureView');
+if (view && view.classList.contains('active')) {
+view.classList.remove('active');
+document.getElementById('cardsContainer').style.display = '';
+document.querySelector('.view-tabs').style.display = '';
+}
+}
+function renderAllApps() {
+hideMiningFormView();
+hideHomeDashboard();
+currentDepartment = null;
+updatePageTitle('All Applications', PRESENTATION_MODE ? 'View all available applications' : 'View all available dashboards and data entry applications');
+updateBreadcrumb(null);
+const container = document.getElementById('cardsContainer');
+container.innerHTML = '';
+departments.forEach(dept => {
+visibleApps(dept).forEach(app => {
+if (currentFilter === 'all' || currentFilter === app.type) {
+container.appendChild(createAppCard(app, dept));
+}
+});
+});
+}
+function renderDepartmentApps(dept) {
+hideMiningFormView();
+hideHomeDashboard();
+updatePageTitle(
+`${dept.icon} ${dept.name}`,
+(() => { const n = visibleApps(dept).length; return n === 0 ? 'Coming soon' : `${n} application${n === 1 ? '' : 's'} available`; })()
+);
+const container = document.getElementById('cardsContainer');
+container.innerHTML = '';
+const filtered = visibleApps(dept).filter(app =>
+currentFilter === 'all' || currentFilter === app.type
+);
+if (filtered.length === 0) {
+container.innerHTML = PRESENTATION_MODE ? `
+<div style="grid-column: 1/-1;">
+<div class="empty-state">
+<div class="empty-state-icon">🚧</div>
+<div class="empty-state-title">Coming soon</div>
+<div class="empty-state-text">Applications for this department will be added at a later stage.</div>
+</div>
+</div>
+` : `
+<div style="grid-column: 1/-1;">
+<div class="empty-state">
+<div class="empty-state-icon">🔍</div>
+<div class="empty-state-title">No Applications Found</div>
+<div class="empty-state-text">No ${currentFilter !== 'all' ? currentFilter + 's' : 'applications'} available in this department</div>
+</div>
+</div>
+`;
+return;
+}
+filtered.forEach(app => {
+container.appendChild(createAppCard(app, dept));
+});
+}
+function createAppCard(app, dept) {
+const card = document.createElement('div');
+card.className = `card ${app.type}`;
+card.onclick = () => openApp(app, dept);
+const badge = app.type === 'dashboard'
+? '<span class="card-badge badge-dashboard">📊 Dashboard</span>'
+: '<span class="card-badge badge-form">📋 Form</span>';
+card.innerHTML = `
+${badge}
+<div class="card-icon">${app.icon}</div>
+<h3 class="card-title">${app.name}</h3>
+<p class="card-description">${app.description}</p>
+<div class="card-meta">
+<div class="card-owner">
+<div class="card-owner-avatar">${dept.name.charAt(0)}</div>
+<span>${dept.name}</span>
+</div>
+</div>
+<button class="card-action-btn ${app.type === 'form' ? 'secondary' : ''}">
+${app.type === 'form' ? 'Open Form' : 'View Dashboard'} →
+</button>
+`;
+return card;
+}
+function filterCards(filter) {
+currentFilter = filter;
+// Update button states
+document.querySelectorAll('.filter-btn').forEach(btn => {
+btn.classList.remove('active');
+});
+event.target.classList.add('active');
+// Re-render
+if (currentDepartment) {
+renderDepartmentApps(currentDepartment);
+} else {
+renderAllApps();
+}
+}
+function openApp(app, dept) {
+if (app.id === 'mining-shift-capture') {
+openMiningForm(dept);
+return;
+}
+if (app.id === 'sheq-injury-form') {
+openSheqForm(dept);
+return;
+}
+if (app.id === 'plant-log') {
+openPlantForm(dept);
+return;
+}
+alert(`🚀 Opening: ${app.name}\n\nDepartment: ${dept.name}\n\n(In production, this would open the actual ${app.type === 'form' ? 'form' : 'Power BI dashboard'})`);
+}
+function updatePageTitle(title, subtitle) {
+document.getElementById('pageTitle').textContent = title;
+document.getElementById('pageSubtitle').textContent = subtitle;
+document.getElementById('contentTitle').textContent = title;
+document.getElementById('contentDescription').textContent = subtitle;
+}
+function updateBreadcrumb(dept) {
+const bc = document.getElementById('breadcrumb');
+bc.innerHTML = '';
+const homeLink = document.createElement('span');
+homeLink.className = currentDepartment ? '' : 'active';
+homeLink.textContent = '🏠 Home';
+homeLink.style.cursor = 'pointer';
+homeLink.onclick = () => showHomeDashboard();
+bc.appendChild(homeLink);
+if (dept) {
+const sep = document.createElement('span');
+sep.textContent = '/';
+bc.appendChild(sep);
+const deptLink = document.createElement('span');
+deptLink.className = 'active';
+deptLink.textContent = `${dept.icon} ${dept.name}`;
+bc.appendChild(deptLink);
+}
+}
+function switchView(view, e) {
+document.querySelectorAll('.view-tab').forEach(tab => tab.classList.remove('active'));
+e.target.classList.add('active');
+// Grid vs list view can be implemented with CSS or state
+const container = document.getElementById('cardsContainer');
+if (view === 'list') {
+container.style.gridTemplateColumns = '1fr';
+} else {
+container.style.gridTemplateColumns = 'repeat(auto-fill, minmax(300px, 1fr))';
+}
+}
+// Sidebar search
+document.getElementById('sidebarSearch').addEventListener('input', (e) => {
+const term = e.target.value.toLowerCase();
+document.querySelectorAll('.nav-item.parent').forEach(item => {
+const text = item.textContent.toLowerCase();
+const submenu = item.nextElementSibling;
+if (text.includes(term)) {
+item.style.display = '';
+submenu.style.display = '';
+} else {
+item.style.display = 'none';
+submenu.style.display = 'none';
+}
+});
+});
