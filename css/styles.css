@@ -1165,3 +1165,15 @@ border-radius: 4px;
 }
 .row-edit:hover { background: #EAF2F8; color: var(--primary); }
 .records-note { font-size: 11.5px; color: var(--text-muted); margin-top: 10px; }
+/* ===== POWER BI REPORT VIEW ===== */
+.report-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.report-toolbar .form-back-btn { margin-bottom: 1rem; }
+.report-open-link { font-size: 14px; color: var(--primary); text-decoration: none; margin-bottom: 1rem; }
+.report-open-link:hover { text-decoration: underline; }
+.report-frame-wrap {
+background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px;
+box-shadow: var(--shadow); overflow: hidden;
+height: calc(100vh - 240px); min-height: 480px;
+}
+.report-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+.report-note { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
