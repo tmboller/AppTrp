@@ -3,7 +3,7 @@
 function isPowerBiEmbedUrl(url) {
 try {
 const u = new URL(url);
-return u.protocol === 'https:' && /(^|\.)powerbi\.com$/i.test(u.hostname);
+return u.protocol === 'https:' && /(^|\.)(powerbi\.com|fabric\.microsoft\.com)$/i.test(u.hostname);
 } catch (e) { return false; }
 }
 
@@ -20,7 +20,7 @@ updatePageTitle(`${app.icon} ${app.name}`, app.description);
 document.getElementById('cardsContainer').style.display = 'none';
 document.querySelector('.view-tabs').style.display = 'none';
 document.getElementById('reportBackBtn').textContent = '← Back to ' + dept.name;
-document.getElementById('reportOpenLink').href = app.embedUrl;
+document.getElementById('reportOpenLink').href = isPowerBiEmbedUrl(app.reportUrl) ? app.reportUrl : app.embedUrl;
 const frame = document.getElementById('reportFrame');
 frame.title = app.name;
 frame.src = app.embedUrl;

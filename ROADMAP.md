@@ -16,7 +16,7 @@ Tasks run from simplest to hardest. ✅ = done.
 ## Phase 2: Power BI reports
 
 4. ✅ **Open Power BI reports inside the portal.** A dashboard with an `embedUrl` in `js/data-navigation.js` opens in the report viewer (`js/report-viewer.js`).
-5. **Link your real reports.** *(you)* Publish each report to a Power BI workspace. Then get its link from File → Embed report → Website or portal, and paste it as that dashboard's `embedUrl`. Power BI checks each person's own access, so share each report, or its workspace, with the right people or groups.
+5. **Link your real reports.** *(in progress: SHEQ Daily Injury Report linked)* *(you)* Publish each report to a Power BI workspace. Then get its link from File → Embed report → Website or portal, and paste it as that dashboard's `embedUrl`. Power BI checks each person's own access, so share each report, or its workspace, with the right people or groups.
 6. **Decide on Power BI licensing.** *(decision)* With this "secure embed" approach, every viewer needs either a Power BI Pro licence or a workspace on Premium/Fabric capacity. Power BI reports live in Power BI workspaces in your tenant, not in an Azure subscription. Only a Fabric capacity (F SKU) is billed through the Azure subscription.
 7. **Turn off presentation mode.** Once real reports are linked, set `PRESENTATION_MODE = false` and replace the "coming soon" landing page.
 
