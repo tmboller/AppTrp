@@ -1,4 +1,8 @@
 /* Departments, apps, sidebar, cards, breadcrumbs and view switching */
+/* To link a dashboard to a published Power BI report, give it an `embedUrl`:
+   in Power BI open the report, then File > Embed report > Website or portal, and paste the link
+   (https://app.powerbi.com/reportEmbed?reportId=...). It then opens inside the portal, and it shows
+   in presentation mode even when it is not in PRESENTATION_VISIBLE_APPS. */
 const departments = [
 {
 id: '000',
@@ -89,7 +93,7 @@ let currentDepartment = null;
 const PRESENTATION_MODE = true;
 const PRESENTATION_VISIBLE_APPS = ['mining-shift-capture', 'sheq-injury-form', 'plant-log'];
 function visibleApps(dept) {
-return PRESENTATION_MODE ? dept.apps.filter(a => PRESENTATION_VISIBLE_APPS.includes(a.id)) : dept.apps;
+return PRESENTATION_MODE ? dept.apps.filter(a => PRESENTATION_VISIBLE_APPS.includes(a.id) || a.embedUrl) : dept.apps;
 }
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
@@ -164,6 +168,7 @@ const toggle = element.querySelector('.nav-toggle');
 toggle.classList.toggle('open');
 }
 function hideMiningFormView() {
+hideReportView();
 hideSheqView();
 hidePlantView();
 const view = document.getElementById('miningShiftCaptureView');
@@ -276,7 +281,11 @@ if (app.id === 'plant-log') {
 openPlantForm(dept);
 return;
 }
-alert(`🚀 Opening: ${app.name}\n\nDepartment: ${dept.name}\n\n(In production, this would open the actual ${app.type === 'form' ? 'form' : 'Power BI dashboard'})`);
+if (app.embedUrl) {
+openReport(app, dept);
+return;
+}
+alert(`${app.name}\n\nThis ${app.type === 'form' ? 'form' : 'Power BI report'} has not been linked to the portal yet.`);
 }
 function updatePageTitle(title, subtitle) {
 document.getElementById('pageTitle').textContent = title;
