@@ -16,6 +16,7 @@ js/sheq-injury-form.js        SHEQ Injury Form
 js/plant-assays-log.js        Daily Plant Assays Log
 js/report-viewer.js           Opens linked Power BI reports inside the portal
 js/auth-profile.js            Signed-in user in the sidebar (from Azure sign-in)
+js/mobile-nav.js              Phone/tablet menu (☰ button) for screens 768px wide or less
 staticwebapp.config.json      Azure Static Web Apps settings: sign-in required for every page
 ROADMAP.md                    Planned work, simplest to hardest
 ```

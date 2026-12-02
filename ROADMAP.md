@@ -6,7 +6,7 @@ Tasks run from simplest to hardest. ✅ = done.
 
 ## Next up (as of 30 Nov 2026)
 
-Done so far: Microsoft sign-in, signed-in profile in the sidebar, the Power BI report viewer, the SHEQ Daily Injury Report, and fixes to the Azure deploy workflow.
+Done so far: mobile-friendly layout, Microsoft sign-in, signed-in profile in the sidebar, the Power BI report viewer, the SHEQ Daily Injury Report, and fixes to the Azure deploy workflow.
 
 1. **Delete leftover preview sites.** *(you, Azure portal)* Open the Static Web App, go to Environments, and delete the previews from PRs #1 and #2. They were created before the cleanup fix, and the Free plan allows only 3.
 2. **Link more Power BI reports** (task 5). *(you send, Claude links)* For each report, send its link and say which department and dashboard it belongs to.
