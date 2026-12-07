@@ -56,6 +56,16 @@
 <div class="breadcrumb" id="breadcrumb"></div>
 <!-- ===== TRP INTEGRATED DASHBOARD (landing page) ===== -->
 <div class="pbi-view" id="integratedDashboardView">
+<!-- Shown when a report is marked homeReport: true in js/data-navigation.js -->
+<div class="home-report" id="homeReport">
+<div class="report-toolbar">
+<span></span>
+<a class="report-open-link" id="homeReportOpenLink" href="#" target="_blank" rel="noopener">Open in Power BI ↗</a>
+</div>
+<div class="report-frame-wrap">
+<iframe id="homeReportFrame" title="TRP Integrated Dashboard" allowfullscreen></iframe>
+</div>
+</div>
 <!-- Shown instead of the report while presentation mode is on (see PRESENTATION_MODE in the script). -->
 <div class="pbi-coming-soon" id="pbiComingSoon">
 <div class="pbi-coming-soon-icon">📊</div>

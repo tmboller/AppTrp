@@ -4,6 +4,23 @@
    (https://app.powerbi.com/reportEmbed?reportId=...). It then opens inside the portal, and it shows
    in presentation mode even when it is not in PRESENTATION_VISIBLE_APPS. Optionally add `reportUrl`
    (the report's normal Power BI address) for the "Open in Power BI" link. */
+/* Builds a Power BI secure-embed link from the IDs in a report's address
+   (https://app.fabric.microsoft.com/groups/<workspaceId>/reports/<reportId>/...?ctid=<tenantId>).
+   Returns '' until both IDs are filled in, which keeps the report hidden. */
+function pbiEmbedUrl(tenantId, workspaceId, reportId) {
+if (!workspaceId || !reportId) return '';
+return `https://app.powerbi.com/reportEmbed?reportId=${reportId}&groupId=${workspaceId}&autoAuth=true&ctid=${tenantId}`;
+}
+function pbiReportUrl(tenantId, workspaceId, reportId) {
+if (!workspaceId || !reportId) return '';
+return `https://app.powerbi.com/groups/${workspaceId}/reports/${reportId}?ctid=${tenantId}`;
+}
+const TRP_FABRIC_TENANT = 'd62437a7-7450-4d52-bda7-915e266c3a8c';
+// Workspace and report IDs for the Fabric reports shared on 7 Dec 2026 (fill in from each report's address)
+const PBI_MINING_INTEGRATED = { workspace: '', report: '' };
+const PBI_MINING_GRADE = { workspace: '', report: '' };
+const PBI_PLANT_DAILY = { workspace: '', report: '' };
+
 const departments = [
 {
 id: '000',
@@ -19,6 +36,19 @@ id: '100',
 name: 'Mining',
 icon: '⛏️',
 apps: [
+{
+id: 'mining-integrated-dashboard', name: 'TRP Integrated Dashboard', type: 'dashboard', icon: '📌',
+description: 'Integrated mining performance (Power BI). Also the portal home page.',
+homeReport: true,
+embedUrl: pbiEmbedUrl(TRP_FABRIC_TENANT, PBI_MINING_INTEGRATED.workspace, PBI_MINING_INTEGRATED.report),
+reportUrl: pbiReportUrl(TRP_FABRIC_TENANT, PBI_MINING_INTEGRATED.workspace, PBI_MINING_INTEGRATED.report)
+},
+{
+id: 'mining-grade-report', name: 'Grade Report', type: 'dashboard', icon: '💎',
+description: 'Mining grade results (Power BI)',
+embedUrl: pbiEmbedUrl(TRP_FABRIC_TENANT, PBI_MINING_GRADE.workspace, PBI_MINING_GRADE.report),
+reportUrl: pbiReportUrl(TRP_FABRIC_TENANT, PBI_MINING_GRADE.workspace, PBI_MINING_GRADE.report)
+},
 { id: 'daily-loading', name: 'Daily Loading Performance', type: 'dashboard', icon: '📊', description: 'Real-time loading and extraction metrics' },
 { id: 'production-meeting', name: 'Daily Production Meeting', type: 'form', icon: '📝', description: 'Log daily production activities and incidents' },
 { id: 'maintenance-form', name: 'Engineering Maintenance Form', type: 'form', icon: '🔧', description: 'Report and track maintenance requirements' },
@@ -42,6 +72,12 @@ id: '300',
 name: 'Metallurgical Plant',
 icon: '🏭',
 apps: [
+{
+id: 'plant-daily-report', name: 'Plant Daily Report', type: 'dashboard', icon: '🏭',
+description: 'Daily plant performance (Power BI)',
+embedUrl: pbiEmbedUrl(TRP_FABRIC_TENANT, PBI_PLANT_DAILY.workspace, PBI_PLANT_DAILY.report),
+reportUrl: pbiReportUrl(TRP_FABRIC_TENANT, PBI_PLANT_DAILY.workspace, PBI_PLANT_DAILY.report)
+},
 { id: 'plant-yield', name: 'Plant Yield Dashboard', type: 'dashboard', icon: '📊', description: 'Monitor processing efficiency and yield metrics' },
 { id: 'plant-log', name: 'Daily Plant Assays Log', type: 'form', icon: '🏭', description: 'Capture daily plant readings: 6HR PGM, Cr2O3 and TSP batch results per shift' }
 ]

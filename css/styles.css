@@ -1218,3 +1218,8 @@ border: 1px solid var(--border); background: var(--bg-secondary); color: var(--p
 .capture-form input, .capture-form select, .capture-form textarea, .search-input { font-size: 16px; }
 .report-frame-wrap { height: 75vh; height: 75dvh; min-height: 420px; }
 }
+/* ===== HOME PAGE POWER BI REPORT ===== */
+.home-report { display: none; }
+#integratedDashboardView.has-home-report .home-report { display: block; }
+#integratedDashboardView.has-home-report .pbi-coming-soon,
+#integratedDashboardView.has-home-report .pbi-report { display: none; }

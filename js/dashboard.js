@@ -409,20 +409,37 @@ if (!document.fullscreenElement) { el.requestFullscreen && el.requestFullscreen(
 else { document.exitFullscreen(); }
 }
 /* ---------- portal view switching ---------- */
+/* The Power BI report marked `homeReport: true` (with a valid embedUrl) is the portal's front page */
+function findHomeReport() {
+for (const dept of departments) {
+const app = dept.apps.find(a => a.homeReport && isPowerBiEmbedUrl(a.embedUrl));
+if (app) return { app, dept };
+}
+return null;
+}
 function showHomeDashboard() {
 hideMiningFormView();
 currentDepartment = null;
-document.getElementById('integratedDashboardView').classList.add('active');
+const view = document.getElementById('integratedDashboardView');
+view.classList.add('active');
+const home = findHomeReport();
+view.classList.toggle('has-home-report', !!home);
+if (home) {
+const frame = document.getElementById('homeReportFrame');
+if (frame.getAttribute('src') !== home.app.embedUrl) frame.src = home.app.embedUrl;
+frame.title = home.app.name;
+document.getElementById('homeReportOpenLink').href = isPowerBiEmbedUrl(home.app.reportUrl) ? home.app.reportUrl : home.app.embedUrl;
+}
 document.getElementById('cardsContainer').style.display = 'none';
 document.querySelector('.view-tabs').style.display = 'none';
 document.querySelector('.content-header').style.display = 'none';
 document.querySelector('.top-bar-right').style.display = 'none';
-updatePageTitle('Operations home', PRESENTATION_MODE ? 'Power BI dashboards coming soon' : 'Integrated performance report · data to ' + pbiSource.asOf);
+updatePageTitle('Operations home', home ? `${home.app.name} · Power BI` : PRESENTATION_MODE ? 'Power BI dashboards coming soon' : 'Integrated performance report · data to ' + pbiSource.asOf);
 updateBreadcrumb(null);
 document.querySelectorAll('#sidebarNav .nav-item').forEach(i => i.classList.remove('active'));
-const home = document.getElementById('navIntegratedDashboard');
-if (home) home.classList.add('active');
-if (!PRESENTATION_MODE) renderDashboard();
+const homeNav = document.getElementById('navIntegratedDashboard');
+if (homeNav) homeNav.classList.add('active');
+if (!PRESENTATION_MODE && !home) renderDashboard();
 }
 function hideHomeDashboard() {
 const view = document.getElementById('integratedDashboardView');
