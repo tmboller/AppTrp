@@ -18,7 +18,6 @@ return `https://app.powerbi.com/groups/${workspaceId}/reports/${reportId}?ctid=$
 const TRP_FABRIC_TENANT = 'd62437a7-7450-4d52-bda7-915e266c3a8c';
 // Workspace and report IDs for the Fabric reports shared on 7 Dec 2026 (fill in from each report's address)
 const PBI_MINING_GRADE = { workspace: '', report: '' };
-const PBI_PLANT_DAILY = { workspace: '', report: '' };
 
 const departments = [
 {
@@ -74,8 +73,8 @@ apps: [
 {
 id: 'plant-daily-report', name: 'Plant Daily Report', type: 'dashboard', icon: '🏭',
 description: 'Daily plant performance (Power BI)',
-embedUrl: pbiEmbedUrl(TRP_FABRIC_TENANT, PBI_PLANT_DAILY.workspace, PBI_PLANT_DAILY.report),
-reportUrl: pbiReportUrl(TRP_FABRIC_TENANT, PBI_PLANT_DAILY.workspace, PBI_PLANT_DAILY.report)
+// Power BI "Website or portal" embed link
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=d0dc6cfc-f9ba-4c0c-ac63-f77572ad48d8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
 },
 { id: 'plant-yield', name: 'Plant Yield Dashboard', type: 'dashboard', icon: '📊', description: 'Monitor processing efficiency and yield metrics' },
 { id: 'plant-log', name: 'Daily Plant Assays Log', type: 'form', icon: '🏭', description: 'Capture daily plant readings: 6HR PGM, Cr2O3 and TSP batch results per shift' }
