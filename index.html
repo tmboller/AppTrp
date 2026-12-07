@@ -10,6 +10,7 @@
 <body>
 <div class="container">
 <!-- SIDEBAR -->
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 <div class="sidebar" id="sidebar">
 <div class="sidebar-header">
 <div class="logo" style="flex-direction: column; align-items: flex-start; gap: 8px;">
@@ -36,7 +37,8 @@
 <div class="main">
 <div class="top-bar">
 <div class="top-bar-left">
-<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+<div class="top-bar-brand" style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
 <span style="background: #003663; border-radius: 6px; padding: 6px 10px; display: inline-flex; align-items: center;">
 <img src="assets/img/trp-logo.png" alt="Two Rivers Platinum" style="height: 26px; width: auto; display: block;">
 </span>
@@ -54,6 +56,16 @@
 <div class="breadcrumb" id="breadcrumb"></div>
 <!-- ===== TRP INTEGRATED DASHBOARD (landing page) ===== -->
 <div class="pbi-view" id="integratedDashboardView">
+<!-- Shown when a report is marked homeReport: true in js/data-navigation.js -->
+<div class="home-report" id="homeReport">
+<div class="report-toolbar">
+<span></span>
+<a class="report-open-link" id="homeReportOpenLink" href="#" target="_blank" rel="noopener">Open in Power BI ↗</a>
+</div>
+<div class="report-frame-wrap">
+<iframe id="homeReportFrame" title="TRP Integrated Dashboard" allowfullscreen></iframe>
+</div>
+</div>
 <!-- Shown instead of the report while presentation mode is on (see PRESENTATION_MODE in the script). -->
 <div class="pbi-coming-soon" id="pbiComingSoon">
 <div class="pbi-coming-soon-icon">📊</div>
@@ -618,5 +630,6 @@ Save to Excel on every submit
 <script src="js/plant-assays-log.js"></script>
 <script src="js/report-viewer.js"></script>
 <script src="js/auth-profile.js"></script>
+<script src="js/mobile-nav.js"></script>
 </body>
 </html>

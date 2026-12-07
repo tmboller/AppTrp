@@ -19,6 +19,19 @@ id: '100',
 name: 'Mining',
 icon: '⛏️',
 apps: [
+{
+id: 'mining-production-report', name: 'TRP Production Report', type: 'dashboard', icon: '📌',
+description: 'Mining production performance (Power BI). Also the portal home page.',
+homeReport: true,
+// Power BI "Website or portal" embed link (Draft2_TRP_Production_Report)
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=e3a19a5b-70bd-41af-a8d2-61b0b9fb564f&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+},
+{
+id: 'mining-grade-report', name: 'Grade Report', type: 'dashboard', icon: '💎',
+description: 'Mining grade results (Power BI)',
+// Power BI "Website or portal" embed link
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=d0dc6cfc-f9ba-4c0c-ac63-f77572ad48d8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+},
 { id: 'daily-loading', name: 'Daily Loading Performance', type: 'dashboard', icon: '📊', description: 'Real-time loading and extraction metrics' },
 { id: 'production-meeting', name: 'Daily Production Meeting', type: 'form', icon: '📝', description: 'Log daily production activities and incidents' },
 { id: 'maintenance-form', name: 'Engineering Maintenance Form', type: 'form', icon: '🔧', description: 'Report and track maintenance requirements' },
@@ -42,6 +55,12 @@ id: '300',
 name: 'Metallurgical Plant',
 icon: '🏭',
 apps: [
+{
+id: 'plant-daily-report', name: 'Plant Daily Report', type: 'dashboard', icon: '🏭',
+description: 'Daily plant performance (Power BI)',
+// Power BI "Website or portal" embed link
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=1323ee2f-8d67-4d51-ab35-07dbd29e94a8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+},
 { id: 'plant-yield', name: 'Plant Yield Dashboard', type: 'dashboard', icon: '📊', description: 'Monitor processing efficiency and yield metrics' },
 { id: 'plant-log', name: 'Daily Plant Assays Log', type: 'form', icon: '🏭', description: 'Capture daily plant readings: 6HR PGM, Cr2O3 and TSP batch results per shift' }
 ]

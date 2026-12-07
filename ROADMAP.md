@@ -4,6 +4,17 @@ Goal: one central place where employees find their Power BI reports and their de
 
 Tasks run from simplest to hardest. ✅ = done.
 
+## Next up (as of 30 Nov 2026)
+
+Done so far: mobile-friendly layout, Microsoft sign-in, signed-in profile in the sidebar, the Power BI report viewer, the SHEQ Daily Injury Report, and fixes to the Azure deploy workflow.
+
+1. **Delete leftover preview sites.** *(you, Azure portal)* Open the Static Web App, go to Environments, and delete the previews from PRs #1 and #2. They were created before the cleanup fix, and the Free plan allows only 3.
+2. **Link more Power BI reports** (task 5). *(you send, Claude links)* For each report, send its link and say which department and dashboard it belongs to.
+3. **Decide on Power BI licensing** (task 6): Pro licences per viewer, or a Premium/Fabric capacity.
+4. **Turn off presentation mode** (task 7) once enough reports are linked, and replace the "coming soon" landing page.
+5. **Company-only sign-in** (task 3). Needs the Standard plan and an Entra ID app registration. Claude writes the config and step-by-step portal instructions.
+6. **Housekeeping:** update `actions/checkout@v3` and `actions/github-script@v6` in the workflow. GitHub warns they use the outdated Node.js 20.
+
 ## Phase 1: Sign-in and identity
 
 1. ✅ **Require sign-in.** Every page needs a Microsoft sign-in (`staticwebapp.config.json`). GitHub and X sign-in are switched off.
@@ -16,7 +27,7 @@ Tasks run from simplest to hardest. ✅ = done.
 ## Phase 2: Power BI reports
 
 4. ✅ **Open Power BI reports inside the portal.** A dashboard with an `embedUrl` in `js/data-navigation.js` opens in the report viewer (`js/report-viewer.js`).
-5. **Link your real reports.** *(in progress: SHEQ Daily Injury Report linked)* *(you)* Publish each report to a Power BI workspace. Then get its link from File → Embed report → Website or portal, and paste it as that dashboard's `embedUrl`. Power BI checks each person's own access, so share each report, or its workspace, with the right people or groups.
+5. **Link your real reports.** *(in progress: SHEQ Daily Injury Report linked and live)* *(you)* Publish each report to a Power BI workspace. Then get its link from File → Embed report → Website or portal, and paste it as that dashboard's `embedUrl`. Power BI checks each person's own access, so share each report, or its workspace, with the right people or groups.
 6. **Decide on Power BI licensing.** *(decision)* With this "secure embed" approach, every viewer needs either a Power BI Pro licence or a workspace on Premium/Fabric capacity. Power BI reports live in Power BI workspaces in your tenant, not in an Azure subscription. Only a Fabric capacity (F SKU) is billed through the Azure subscription.
 7. **Turn off presentation mode.** Once real reports are linked, set `PRESENTATION_MODE = false` and replace the "coming soon" landing page.
 
