@@ -17,7 +17,6 @@ return `https://app.powerbi.com/groups/${workspaceId}/reports/${reportId}?ctid=$
 }
 const TRP_FABRIC_TENANT = 'd62437a7-7450-4d52-bda7-915e266c3a8c';
 // Workspace and report IDs for the Fabric reports shared on 7 Dec 2026 (fill in from each report's address)
-const PBI_MINING_INTEGRATED = { workspace: '', report: '' };
 const PBI_MINING_GRADE = { workspace: '', report: '' };
 const PBI_PLANT_DAILY = { workspace: '', report: '' };
 
@@ -37,11 +36,11 @@ name: 'Mining',
 icon: '⛏️',
 apps: [
 {
-id: 'mining-integrated-dashboard', name: 'TRP Integrated Dashboard', type: 'dashboard', icon: '📌',
-description: 'Integrated mining performance (Power BI). Also the portal home page.',
+id: 'mining-production-report', name: 'TRP Production Report', type: 'dashboard', icon: '📌',
+description: 'Mining production performance (Power BI). Also the portal home page.',
 homeReport: true,
-embedUrl: pbiEmbedUrl(TRP_FABRIC_TENANT, PBI_MINING_INTEGRATED.workspace, PBI_MINING_INTEGRATED.report),
-reportUrl: pbiReportUrl(TRP_FABRIC_TENANT, PBI_MINING_INTEGRATED.workspace, PBI_MINING_INTEGRATED.report)
+// Power BI "Website or portal" embed link (Draft2_TRP_Production_Report)
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=e3a19a5b-70bd-41af-a8d2-61b0b9fb564f&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
 },
 {
 id: 'mining-grade-report', name: 'Grade Report', type: 'dashboard', icon: '💎',
