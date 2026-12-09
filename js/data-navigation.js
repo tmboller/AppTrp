@@ -61,6 +61,12 @@ description: 'Daily plant performance (Power BI)',
 // Power BI "Website or portal" embed link
 embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=d0dc6cfc-f9ba-4c0c-ac63-f77572ad48d8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
 },
+{
+id: 'plant-lab-results', name: 'Plant Lab Results Dashboard', type: 'dashboard', icon: '🧪',
+description: 'Plant laboratory assay results (Power BI)',
+// Power BI "Website or portal" embed link
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=40a7f1c8-3c60-43e2-a146-93069c562978&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+},
 { id: 'plant-yield', name: 'Plant Yield Dashboard', type: 'dashboard', icon: '📊', description: 'Monitor processing efficiency and yield metrics' },
 { id: 'plant-log', name: 'Daily Plant Assays Log', type: 'form', icon: '🏭', description: 'Capture daily plant readings: 6HR PGM, Cr2O3 and TSP batch results per shift' }
 ]
