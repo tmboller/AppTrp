@@ -112,6 +112,12 @@ id: '700',
 name: 'Human Resources',
 icon: '👥',
 apps: [
+{
+id: 'hr-manning-board', name: 'Manning Board', type: 'dashboard', icon: '👷',
+description: 'Manning levels and workforce on site (Power BI)',
+// Power BI "Website or portal" embed link
+embedUrl: 'https://app.powerbi.com/reportEmbed?reportId=60ce81a4-025f-44a7-acbd-3f695bf151bb&autoAuth=true&ctid=501792e6-99e9-4735-a770-044ad30f1c75'
+},
 { id: 'headcount-dashboard', name: 'Headcount Analysis', type: 'dashboard', icon: '📊', description: 'Employee count, structure and analytics' },
 { id: 'leave-form', name: 'Leave Application', type: 'form', icon: '🗓️', description: 'Apply for annual or special leave' },
 { id: 'performance-review', name: 'Performance Reviews', type: 'form', icon: '⭐', description: 'Submit and track performance reviews' }
