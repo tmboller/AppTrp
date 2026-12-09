@@ -70,6 +70,12 @@ id: '400',
 name: 'Mineral Resource Management',
 icon: '🗺️',
 apps: [
+{
+id: 'mrm-grade-report', name: 'Grade Report', type: 'dashboard', icon: '💎',
+description: 'Mining grade results (Power BI). Same report as Mining → Grade Report.',
+// Same Power BI embed link as the Mining Grade Report
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=d0dc6cfc-f9ba-4c0c-ac63-f77572ad48d8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+},
 { id: 'resource-dashboard', name: 'Mineral Resource Dashboard', type: 'dashboard', icon: '📊', description: 'Track resource depletion and reserves' },
 { id: 'survey-form', name: 'Survey Data Entry', type: 'form', icon: '📍', description: 'Submit geological survey findings' }
 ]
