@@ -30,7 +30,7 @@ embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=fab243ca-dcf0-4
 id: 'mining-grade-report', name: 'Grade Report', type: 'dashboard', icon: '💎',
 description: 'Mining grade results (Power BI)',
 // Power BI "Website or portal" embed link
-embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=d0dc6cfc-f9ba-4c0c-ac63-f77572ad48d8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=1323ee2f-8d67-4d51-ab35-07dbd29e94a8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
 },
 { id: 'daily-loading', name: 'Daily Loading Performance', type: 'dashboard', icon: '📊', description: 'Real-time loading and extraction metrics' },
 { id: 'production-meeting', name: 'Daily Production Meeting', type: 'form', icon: '📝', description: 'Log daily production activities and incidents' },
@@ -59,7 +59,7 @@ apps: [
 id: 'plant-daily-report', name: 'Plant Daily Report', type: 'dashboard', icon: '🏭',
 description: 'Daily plant performance (Power BI)',
 // Power BI "Website or portal" embed link
-embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=1323ee2f-8d67-4d51-ab35-07dbd29e94a8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=d0dc6cfc-f9ba-4c0c-ac63-f77572ad48d8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
 },
 { id: 'plant-yield', name: 'Plant Yield Dashboard', type: 'dashboard', icon: '📊', description: 'Monitor processing efficiency and yield metrics' },
 { id: 'plant-log', name: 'Daily Plant Assays Log', type: 'form', icon: '🏭', description: 'Capture daily plant readings: 6HR PGM, Cr2O3 and TSP batch results per shift' }
@@ -74,7 +74,7 @@ apps: [
 id: 'mrm-grade-report', name: 'Grade Report', type: 'dashboard', icon: '💎',
 description: 'Mining grade results (Power BI). Same report as Mining → Grade Report.',
 // Same Power BI embed link as the Mining Grade Report
-embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=d0dc6cfc-f9ba-4c0c-ac63-f77572ad48d8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=1323ee2f-8d67-4d51-ab35-07dbd29e94a8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
 },
 { id: 'resource-dashboard', name: 'Mineral Resource Dashboard', type: 'dashboard', icon: '📊', description: 'Track resource depletion and reserves' },
 { id: 'survey-form', name: 'Survey Data Entry', type: 'form', icon: '📍', description: 'Submit geological survey findings' }
@@ -112,6 +112,12 @@ id: '700',
 name: 'Human Resources',
 icon: '👥',
 apps: [
+{
+id: 'hr-manning-board', name: 'Manning Board', type: 'dashboard', icon: '👷',
+description: 'Manning levels and workforce on site (Power BI)',
+// Power BI "Website or portal" embed link
+embedUrl: 'https://app.powerbi.com/reportEmbed?reportId=60ce81a4-025f-44a7-acbd-3f695bf151bb&autoAuth=true&ctid=501792e6-99e9-4735-a770-044ad30f1c75'
+},
 { id: 'headcount-dashboard', name: 'Headcount Analysis', type: 'dashboard', icon: '📊', description: 'Employee count, structure and analytics' },
 { id: 'leave-form', name: 'Leave Application', type: 'form', icon: '🗓️', description: 'Apply for annual or special leave' },
 { id: 'performance-review', name: 'Performance Reviews', type: 'form', icon: '⭐', description: 'Submit and track performance reviews' }
