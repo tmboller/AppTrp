@@ -23,8 +23,8 @@ apps: [
 id: 'mining-production-report', name: 'TRP Production Report', type: 'dashboard', icon: '📌',
 description: 'Mining production performance (Power BI). Also the portal home page.',
 homeReport: true,
-// Power BI "Website or portal" embed link (Draft2_TRP_Production_Report)
-embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=e3a19a5b-70bd-41af-a8d2-61b0b9fb564f&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+// Power BI "Website or portal" embed link (TRP Production Report, updated 9 Dec 2026)
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=fab243ca-dcf0-401c-9fc7-cdde56378c6c&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
 },
 {
 id: 'mining-grade-report', name: 'Grade Report', type: 'dashboard', icon: '💎',
