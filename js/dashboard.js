@@ -409,13 +409,9 @@ if (!document.fullscreenElement) { el.requestFullscreen && el.requestFullscreen(
 else { document.exitFullscreen(); }
 }
 /* ---------- portal view switching ---------- */
-/* The Power BI report marked `homeReport: true` (with a valid embedUrl) is the portal's front page */
+/* HOME_REPORT (js/data-navigation.js), when it has a valid embedUrl, is the portal's front page */
 function findHomeReport() {
-for (const dept of departments) {
-const app = dept.apps.find(a => a.homeReport && isPowerBiEmbedUrl(a.embedUrl));
-if (app) return { app, dept };
-}
-return null;
+return HOME_REPORT && isPowerBiEmbedUrl(HOME_REPORT.embedUrl) ? { app: HOME_REPORT } : null;
 }
 function showHomeDashboard() {
 hideMiningFormView();
