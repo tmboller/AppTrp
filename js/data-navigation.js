@@ -4,6 +4,13 @@
    (https://app.powerbi.com/reportEmbed?reportId=...). It then opens inside the portal, and it shows
    in presentation mode even when it is not in PRESENTATION_VISIBLE_APPS. Optionally add `reportUrl`
    (the report's normal Power BI address) for the "Open in Power BI" link. */
+/* Power BI report shown on the Operations home page (TRP Integrated Dashboard) only.
+   It is not listed under any department. Remove embedUrl to show the "coming soon" panel. */
+const HOME_REPORT = {
+name: 'TRP Integrated Dashboard',
+// Power BI "Website or portal" embed link (shared 10 Dec 2026)
+embedUrl: 'https://app.powerbi.com/reportEmbed?reportId=450a1677-ca94-4dfd-baa8-07b540058ee2&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+};
 const departments = [
 {
 id: '000',
@@ -21,8 +28,7 @@ icon: '⛏️',
 apps: [
 {
 id: 'mining-production-report', name: 'TRP Production Report', type: 'dashboard', icon: '📌',
-description: 'Mining production performance (Power BI). Also the portal home page.',
-homeReport: true,
+description: 'Mining production performance (Power BI)',
 // Power BI "Website or portal" embed link (TRP Production Report, updated 9 Dec 2026)
 embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=fab243ca-dcf0-401c-9fc7-cdde56378c6c&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
 },
