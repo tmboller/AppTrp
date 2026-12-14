@@ -413,6 +413,17 @@ else { document.exitFullscreen(); }
 function findHomeReport() {
 return HOME_REPORT && isPowerBiEmbedUrl(HOME_REPORT.embedUrl) ? { app: HOME_REPORT } : null;
 }
+/* Size the landing report to fill the rest of the screen, so the page itself never scrolls */
+function fitHomeReport() {
+const view = document.getElementById('integratedDashboardView');
+if (!view.classList.contains('active') || !view.classList.contains('has-home-report')) return;
+const wrap = document.querySelector('#homeReport .report-frame-wrap');
+const content = document.querySelector('.content');
+const bottomGap = content ? parseFloat(getComputedStyle(content).paddingBottom) || 0 : 0;
+const h = Math.floor(window.innerHeight - wrap.getBoundingClientRect().top - bottomGap - (content ? content.scrollTop : 0));
+wrap.style.height = Math.max(h, 320) + 'px';
+}
+window.addEventListener('resize', () => requestAnimationFrame(fitHomeReport));
 function showHomeDashboard() {
 hideMiningFormView();
 currentDepartment = null;
@@ -425,6 +436,7 @@ const frame = document.getElementById('homeReportFrame');
 if (frame.getAttribute('src') !== home.app.embedUrl) frame.src = home.app.embedUrl;
 frame.title = home.app.name;
 document.getElementById('homeReportOpenLink').href = isPowerBiEmbedUrl(home.app.reportUrl) ? home.app.reportUrl : home.app.embedUrl;
+requestAnimationFrame(fitHomeReport);
 }
 document.getElementById('cardsContainer').style.display = 'none';
 document.querySelector('.view-tabs').style.display = 'none';
