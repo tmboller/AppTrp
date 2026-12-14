@@ -1223,3 +1223,8 @@ border: 1px solid var(--border); background: var(--bg-secondary); color: var(--p
 #integratedDashboardView.has-home-report .home-report { display: block; }
 #integratedDashboardView.has-home-report .pbi-coming-soon,
 #integratedDashboardView.has-home-report .pbi-report { display: none; }
+/* Landing report fills the screen: no toolbar, slim padding, no page scroll (height set by fitHomeReport) */
+#homeReport .report-toolbar { display: none; }
+#homeReport .report-frame-wrap { min-height: 0; }
+.content:has(> #integratedDashboardView.active.has-home-report) { padding: 0.75rem; overflow: hidden; }
+.content:has(> #integratedDashboardView.active.has-home-report) > .breadcrumb { display: none; }
