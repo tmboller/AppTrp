@@ -128,8 +128,8 @@ apps: [
 {
 id: 'hr-manning-board', name: 'Manning Board', type: 'dashboard', icon: '👷',
 description: 'Manning levels and workforce on site (Power BI)',
-// Power BI "Website or portal" embed link (updated Manning Board, shared 14 Dec 2026)
-embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=ccfa4c89-9e57-4ad9-9492-82e840d0ebac&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+// Power BI "Website or portal" embed link (updated Manning Board, shared 16 Dec 2026)
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=c35ce0f8-4c7d-4df9-a994-02e251eaf1b5&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
 },
 { id: 'headcount-dashboard', name: 'Headcount Analysis', type: 'dashboard', icon: '📊', description: 'Employee count, structure and analytics' },
 { id: 'leave-form', name: 'Leave Application', type: 'form', icon: '🗓️', description: 'Apply for annual or special leave' },
