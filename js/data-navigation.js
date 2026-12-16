@@ -52,6 +52,12 @@ id: '200',
 name: 'Engineering',
 icon: '⚙️',
 apps: [
+{
+id: 'eng-machine-availability', name: 'TRP Machine Availability Report', type: 'dashboard', icon: '🚜',
+description: 'Machine availability across TRP (Power BI)',
+// Power BI "Website or portal" embed link (shared 16 Dec 2026)
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=e1df6029-ebc2-416d-a73b-173ae0b35eeb&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+},
 { id: 'equipment-health', name: 'Equipment Health Dashboard', type: 'dashboard', icon: '📊', description: 'Monitor equipment status and downtime' },
 { id: 'maintenance-log', name: 'Maintenance Log', type: 'form', icon: '📋', description: 'Log maintenance activities and repairs' },
 { id: 'capital-projects', name: 'Capital Projects Dashboard', type: 'dashboard', icon: '🏗️', description: 'Track capital project progress and spend' }
