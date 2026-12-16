@@ -37,7 +37,7 @@ embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=fab243ca-dcf0-4
 id: 'mining-grade-report', name: 'Grade Report', type: 'dashboard', icon: '💎',
 description: 'Mining grade results (Power BI)',
 // Power BI "Website or portal" embed link
-embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=1323ee2f-8d67-4d51-ab35-07dbd29e94a8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=704954fe-971c-464e-9327-4eaae74eb67d&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
 },
 { id: 'daily-loading', name: 'Daily Loading Performance', type: 'dashboard', icon: '📊', description: 'Real-time loading and extraction metrics' },
 { id: 'production-meeting', name: 'Daily Production Meeting', type: 'form', icon: '📝', description: 'Log daily production activities and incidents' },
@@ -52,6 +52,12 @@ id: '200',
 name: 'Engineering',
 icon: '⚙️',
 apps: [
+{
+id: 'eng-machine-availability', name: 'TRP Machine Availability Report', type: 'dashboard', icon: '🚜',
+description: 'Machine availability across TRP (Power BI)',
+// Power BI "Website or portal" embed link (shared 16 Dec 2026)
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=e1df6029-ebc2-416d-a73b-173ae0b35eeb&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+},
 { id: 'equipment-health', name: 'Equipment Health Dashboard', type: 'dashboard', icon: '📊', description: 'Monitor equipment status and downtime' },
 { id: 'maintenance-log', name: 'Maintenance Log', type: 'form', icon: '📋', description: 'Log maintenance activities and repairs' },
 { id: 'capital-projects', name: 'Capital Projects Dashboard', type: 'dashboard', icon: '🏗️', description: 'Track capital project progress and spend' }
@@ -65,8 +71,8 @@ apps: [
 {
 id: 'plant-daily-report', name: 'Plant Daily Report', type: 'dashboard', icon: '🏭',
 description: 'Daily plant performance (Power BI)',
-// Power BI "Website or portal" embed link
-embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=d0dc6cfc-f9ba-4c0c-ac63-f77572ad48d8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+// Power BI "Website or portal" embed link; navContentPaneEnabled=false hides the page-tab bar (one-page report)
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=d0dc6cfc-f9ba-4c0c-ac63-f77572ad48d8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c&navContentPaneEnabled=false'
 },
 {
 id: 'plant-lab-results', name: 'Plant Lab Results Dashboard', type: 'dashboard', icon: '🧪',
@@ -87,7 +93,7 @@ apps: [
 id: 'mrm-grade-report', name: 'Grade Report', type: 'dashboard', icon: '💎',
 description: 'Mining grade results (Power BI). Same report as Mining → Grade Report.',
 // Same Power BI embed link as the Mining Grade Report
-embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=1323ee2f-8d67-4d51-ab35-07dbd29e94a8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=704954fe-971c-464e-9327-4eaae74eb67d&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
 },
 { id: 'resource-dashboard', name: 'Mineral Resource Dashboard', type: 'dashboard', icon: '📊', description: 'Track resource depletion and reserves' },
 { id: 'survey-form', name: 'Survey Data Entry', type: 'form', icon: '📍', description: 'Submit geological survey findings' }
