@@ -37,7 +37,7 @@ embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=fab243ca-dcf0-4
 id: 'mining-grade-report', name: 'Grade Report', type: 'dashboard', icon: '💎',
 description: 'Mining grade results (Power BI)',
 // Power BI "Website or portal" embed link
-embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=1323ee2f-8d67-4d51-ab35-07dbd29e94a8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=704954fe-971c-464e-9327-4eaae74eb67d&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
 },
 { id: 'daily-loading', name: 'Daily Loading Performance', type: 'dashboard', icon: '📊', description: 'Real-time loading and extraction metrics' },
 { id: 'production-meeting', name: 'Daily Production Meeting', type: 'form', icon: '📝', description: 'Log daily production activities and incidents' },
@@ -93,7 +93,7 @@ apps: [
 id: 'mrm-grade-report', name: 'Grade Report', type: 'dashboard', icon: '💎',
 description: 'Mining grade results (Power BI). Same report as Mining → Grade Report.',
 // Same Power BI embed link as the Mining Grade Report
-embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=1323ee2f-8d67-4d51-ab35-07dbd29e94a8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=704954fe-971c-464e-9327-4eaae74eb67d&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
 },
 { id: 'resource-dashboard', name: 'Mineral Resource Dashboard', type: 'dashboard', icon: '📊', description: 'Track resource depletion and reserves' },
 { id: 'survey-form', name: 'Survey Data Entry', type: 'form', icon: '📍', description: 'Submit geological survey findings' }
