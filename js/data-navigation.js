@@ -71,8 +71,8 @@ apps: [
 {
 id: 'plant-daily-report', name: 'Plant Daily Report', type: 'dashboard', icon: '🏭',
 description: 'Daily plant performance (Power BI)',
-// Power BI "Website or portal" embed link
-embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=d0dc6cfc-f9ba-4c0c-ac63-f77572ad48d8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c'
+// Power BI "Website or portal" embed link; navContentPaneEnabled=false hides the page-tab bar (one-page report)
+embedUrl: 'https://app.fabric.microsoft.com/reportEmbed?reportId=d0dc6cfc-f9ba-4c0c-ac63-f77572ad48d8&autoAuth=true&ctid=d62437a7-7450-4d52-bda7-915e266c3a8c&navContentPaneEnabled=false'
 },
 {
 id: 'plant-lab-results', name: 'Plant Lab Results Dashboard', type: 'dashboard', icon: '🧪',
