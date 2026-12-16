@@ -4,7 +4,7 @@
    (https://app.powerbi.com/reportEmbed?reportId=...). It then opens inside the portal, and it shows
    in presentation mode even when it is not in PRESENTATION_VISIBLE_APPS. Optionally add `reportUrl`
    (the report's normal Power BI address) for the "Open in Power BI" link. */
-/* Power BI report shown on the Operations home page (TRP Integrated Dashboard) only.
+/* Power BI report shown on the landing page (TRP Integrated Dashboard) only.
    It is not listed under any department. Remove embedUrl to show the "coming soon" panel. */
 const HOME_REPORT = {
 name: 'TRP Integrated Dashboard',
@@ -166,7 +166,7 @@ const item = document.createElement('div');
 item.className = 'nav-item parent';
 item.id = entry.id;
 item.innerHTML = `<span>${entry.label}</span>`;
-item.onclick = entry.action;
+item.onclick = () => { entry.action(); setActiveNav(item); };
 section.appendChild(item);
 section.appendChild(Object.assign(document.createElement('div'), { className: 'nav-submenu' }));
 nav.appendChild(section);
@@ -178,7 +178,8 @@ section.className = 'nav-section';
 // Department item
 const deptItem = document.createElement('div');
 deptItem.className = 'nav-item parent';
-deptItem.onclick = () => toggleDept(dept.id, deptItem);
+deptItem.id = `navDept-${dept.id}`;
+deptItem.onclick = () => openDepartment(dept);
 deptItem.innerHTML = `
 <span>${dept.icon} ${dept.name}</span>
 <span class="nav-toggle">▼</span>
@@ -200,10 +201,11 @@ appItem.className = 'nav-item';
 appItem.innerHTML = `
 <span>${app.icon} ${app.name}</span>
 `;
+// Open the report or form straight from the menu
 appItem.onclick = () => {
 currentDepartment = dept;
-renderDepartmentApps(dept);
-updateBreadcrumb(dept);
+openApp(app, dept);
+setActiveNav(appItem);
 };
 submenu.appendChild(appItem);
 });
@@ -211,6 +213,25 @@ section.appendChild(deptItem);
 section.appendChild(submenu);
 nav.appendChild(section);
 });
+}
+/* Clicking a department opens its menu and shows the list of its reports and forms.
+   Clicking it again while its list is showing folds the menu away. */
+function openDepartment(dept) {
+const submenu = document.getElementById(`dept-${dept.id}`);
+const deptItem = document.getElementById(`navDept-${dept.id}`);
+const cards = document.getElementById('cardsContainer');
+const showingList = currentDepartment === dept && cards.style.display !== 'none'
+&& !document.getElementById('integratedDashboardView').classList.contains('active');
+if (showingList && submenu.classList.contains('open')) { toggleDept(dept.id, deptItem); return; }
+if (!submenu.classList.contains('open')) toggleDept(dept.id, deptItem);
+currentDepartment = dept;
+renderDepartmentApps(dept);
+updateBreadcrumb(dept);
+setActiveNav(deptItem);
+}
+function setActiveNav(item) {
+document.querySelectorAll('#sidebarNav .nav-item').forEach(i => i.classList.remove('active'));
+if (item) item.classList.add('active');
 }
 function toggleDept(deptId, element) {
 const submenu = document.getElementById(`dept-${deptId}`);

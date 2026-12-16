@@ -442,7 +442,7 @@ document.getElementById('cardsContainer').style.display = 'none';
 document.querySelector('.view-tabs').style.display = 'none';
 document.querySelector('.content-header').style.display = 'none';
 document.querySelector('.top-bar-right').style.display = 'none';
-updatePageTitle('Operations home', home ? `${home.app.name} · Power BI` : PRESENTATION_MODE ? 'Power BI dashboards coming soon' : 'Integrated performance report · data to ' + pbiSource.asOf);
+updatePageTitle('TRP Integrated Dashboard', home ? '' : PRESENTATION_MODE ? 'Power BI dashboards coming soon' : 'Integrated performance report · data to ' + pbiSource.asOf);
 updateBreadcrumb(null);
 document.querySelectorAll('#sidebarNav .nav-item').forEach(i => i.classList.remove('active'));
 const homeNav = document.getElementById('navIntegratedDashboard');
